@@ -63,8 +63,8 @@ git clone https://github.com/<you>/shopmonitor.git
 cd shopmonitor
 
 # Set up env
-cp .env.example .env
-# Edit .env with your DB credentials
+cp docker/.env.example docker/.env
+# Edit docker/.env with your DB credentials
 
 # Start full stack
 cd docker
@@ -179,6 +179,10 @@ See [docs/runbook.md](docs/runbook.md) for step-by-step procedures covering:
 | `/var/log/mail.log`                        | Postfix            |
 
 ---
+
+## Note on repo cleanup
+
+An earlier commit accidentally tracked `app/node_modules`, a stray `shopmonitor.tar.gz` archive, and `docker/.env` with placeholder-looking DB credentials. These have been removed from the current tree and ignored going forward (`docker/.env.example` added instead). Since they were present in git history, rotate any credentials in that old `docker/.env` before reusing them anywhere real, and consider scrubbing history (e.g. with `git filter-repo`) if this repo is ever made public with that history intact.
 
 ## Author
 

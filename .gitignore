@@ -4,3 +4,14 @@ terraform/.terraform.lock.hcl
 *.tfstate
 *.tfstate.backup
 tfplan
+
+# Node
+node_modules/
+
+# Env / secrets
+.env
+docker/.env
+
+# OS / archives
+.DS_Store
+*.tar.gz
